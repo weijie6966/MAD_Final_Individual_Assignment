@@ -1,0 +1,52 @@
+<CollectionView Grid.Row="1" 
+                x:Name="collRecords"
+                SelectionMode="Single"
+                SelectionChanged="OnSelectionChanged">
+
+    <CollectionView.ItemTemplate>
+        <DataTemplate>
+            <Grid Padding="0,0,0,12" BackgroundColor="Transparent">
+
+                <Frame BackgroundColor="#1E1E1E" 
+                       BorderColor="#333" 
+                       CornerRadius="12" 
+                       Padding="0" 
+                       HasShadow="True"
+                       IsClippedToBounds="True">
+
+                    <Grid ColumnDefinitions="*, Auto" 
+                          Padding="15" 
+                          BackgroundColor="#1E1E1E"
+                          VerticalOptions="FillAndExpand"
+                          HorizontalOptions="FillAndExpand">
+
+                        <VerticalStackLayout Grid.Column="0" Spacing="4" VerticalOptions="Center">
+                            <Label Text="{Binding DisplayTitle}" 
+                                   TextColor="#3498DB" 
+                                   FontSize="18" 
+                                   FontAttributes="Bold" />
+                            <Label Text="{Binding DisplaySession}" 
+                                   TextColor="#95A5A6" 
+                                   FontSize="11" />
+                            <Label Text="{Binding TimeRange}" 
+                                   TextColor="#BDC3C7" 
+                                   FontSize="13" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" HorizontalOptions="End">
+                            <Label Text="{Binding DataPointsCount}" 
+                                   TextColor="#2ECC71" 
+                                   FontSize="22" 
+                                   FontAttributes="Bold" 
+                                   HorizontalOptions="Center"/>
+                            <Label Text="POINTS" 
+                                   TextColor="#7F8C8D" 
+                                   FontSize="9" 
+                                   HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Frame>
+            </Grid>
+        </DataTemplate>
+    </CollectionView.ItemTemplate>
+</CollectionView>

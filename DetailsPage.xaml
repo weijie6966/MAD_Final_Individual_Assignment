@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MAD_Final_Assesment.DetailsPage"
+             Title="Route Details"
+             BackgroundColor="#121212">
+
+    <Grid RowDefinitions="Auto, *" Padding="10">
+        <VerticalStackLayout Grid.Row="0" Spacing="5" Margin="0,0,0,15">
+            <Label x:Name="lblSessionTitle" TextColor="#3498DB" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center"/>
+            <Label Text="Full Coordinate History" TextColor="Gray" HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+
+        <ListView Grid.Row="1" x:Name="lstDetails" BackgroundColor="Transparent" SeparatorColor="#333">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <Grid ColumnDefinitions="Auto, *, *" Padding="10">
+                            <Label Grid.Column="0" Text="{Binding Timestamp, StringFormat='{0:HH:mm:ss}'}" 
+                                   TextColor="#7F8C8D" WidthRequest="80"/>
+                            <Label Grid.Column="1" Text="{Binding Latitude, StringFormat='Lat: {0:F5}'}" 
+                                   TextColor="White" HorizontalOptions="Center"/>
+                            <Label Grid.Column="2" Text="{Binding Longitude, StringFormat='Lng: {0:F5}'}" 
+                                   TextColor="White" HorizontalOptions="Center"/>
+                        </Grid>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</ContentPage>
